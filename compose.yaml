@@ -1,0 +1,43 @@
+services:
+  uptime-kuma:
+    container_name: uptime-kuma
+    image: louislam/uptime-kuma@sha256:a8610b3b4c38077922ba51b036691e06887d7cefd91fe620fd3d6d23d03dc240
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-America/New_York}
+    ports:
+      - "${UPTIME_KUMA_PORT:-3001}:3001"
+    volumes:
+      - uptime-kuma-data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  homebox:
+    container_name: homebox
+    image: ghcr.io/sysadminsmedia/homebox@sha256:b1ad7e3c63f732a5f6daa466e8116be4f545b3b120383a64dcb62beb00a660cc
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-America/New_York}
+      HBOX_OPTIONS_ALLOW_REGISTRATION: "false"
+      HBOX_OPTIONS_ALLOW_ANALYTICS: "false"
+      HBOX_AUTH_API_KEY_PEPPER: "${HBOX_AUTH_API_KEY_PEPPER:?Load the Homebox API pepper from macOS Keychain}"
+    ports:
+      - "${HOMEBOX_PORT:-3100}:7745"
+    volumes:
+      - homebox-data:/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  uptime-kuma-data:
+    external: true
+    name: homelab-uptime-kuma-data
+  homebox-data:
+    external: true
+    name: homelab-homebox-data

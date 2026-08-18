@@ -1,0 +1,6 @@
+.env
+.DS_Store
+run/
+backups/
+*.log
+*.enc

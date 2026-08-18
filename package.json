@@ -1,0 +1,15 @@
+{
+  "name": "mac-mini-homelab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Recovery-first Docker homelab configuration and encrypted backup tooling for macOS.",
+  "license": "MIT",
+  "repository": "github:jasanchez19/mac-mini-homelab",
+  "scripts": {
+    "test": "node scripts/backup-stack.mjs --self-test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
